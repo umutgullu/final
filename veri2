@@ -1,0 +1,23 @@
+import requests
+from bs4 import BeautifulSoup
+
+def veri2():
+    url = "https://bby.hacettepe.edu.tr/duyurular.php"
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"}
+    
+    sayfa = requests.get(url, headers=headers)
+    # Satır sonundaki virgülü kaldırdık:
+    icer = BeautifulSoup(sayfa.content, "html.parser")
+    
+    # İçinde "Final" geçen a etiketini bulur
+    final_sinavi = icer.find("a", string=lambda t: "Final" in t if t else False)
+
+    if final_sinavi:
+        print(final_sinavi.get_text(strip=True))
+
+veri2()
+
+
+
+
+
