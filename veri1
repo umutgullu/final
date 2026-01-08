@@ -1,0 +1,20 @@
+import requests
+from bs4 import BeautifulSoup
+
+def veri1():
+
+  #try:
+      url = "https://etkinlikler.hacettepe.edu.tr/"
+      headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"}
+      sayfa = requests.get(url, headers=headers)
+      icerik = BeautifulSoup(sayfa.content, "html.parser")
+      baslik = icerik.find("div", class_="haber_card_baslik").get_text(strip=True)
+      detay = icerik.find("div", class_="haber_ozet mb-2").get_text(strip=True)
+      baslik2 = icerik.find("div", class_="haber_card_baslik").get_text(strip=True)
+      tum_basliklar = icerik.find_all("div", class_="haber_card_baslik")
+      for b in tum_basliklar:
+        if "SOSYALFEST" in b.text:
+          print("Aranan Etkinlik:", b.get_text(strip=True))
+      print(baslik)
+      print(detay)
+veri1()
